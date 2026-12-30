@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lagan (लगन) — Kundali-First Dating | कुन्डलि जुराउने झन्झट नै परेन</title>
+  <meta name="description" content="Enter your authentic birth details once and instantly discover partners whose kundali actually matches yours—before feelings get complicated. Interactive MVP preview." />
+  <meta name="theme-color" content="#B84A32" />
+  <meta property="og:title" content="Lagan (लगन) — Kundali-First Dating MVP" />
+  <meta property="og:description" content="कुन्डलि जुराउने झन्झट नै परेन। Try instant 36-Guna matching, AI compatibility briefs, and family-ready Milan sheets." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A32'/%3E%3Cpath d='M16 5L26 16L16 27L6 16Z' fill='none' stroke='%23FAF7F2' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23FAF7F2'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EEE6;
+      --border: #E4DCD1;
+      --border-soft: #ECE5DC;
+      --text: #1F1A17;
+      --text-muted: #665B53;
+      --primary: #B84A32;
+      --primary-hover: #9E3C27;
+      --primary-fg: #FFFFFF;
+      --primary-tint: rgba(184, 74, 50, 0.10);
+      --primary-border: rgba(184, 74, 50, 0.28);
+      --gold: #9E6B24;
+      --success: #1E6F4E;
+      --success-tint: rgba(30, 111, 78, 0.10);
+      --success-border: rgba(30, 111, 78, 0.26);
+      --warning: #A86214;
+      --warning-tint: rgba(168, 98, 20, 0.11);
+      --warning-border: rgba(168, 98, 20, 0.28);
+      --error: #A63232;
+      --error-tint: rgba(166, 50, 50, 0.10);
+      --error-border: rgba(166, 50, 50, 0.26);
+      --shadow-sm: 0 1px 2px rgba(31, 26, 23, 0.05);
+      --shadow-md: 0 10px 30px rgba(31, 26, 23, 0.08);
+      --shadow-lg: 0 24px 60px rgba(31, 26, 23, 0.22);
+      --backdrop: rgba(24, 18, 15, 0.56);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #151210;
+      --surface: #1E1A17;
+      --surface-soft: #27221E;
+      --border: #362F29;
+      --border-soft: #2E2823;
+      --text: #F4EFEA;
+      --text-muted: #B3A599;
+      --primary: #DF6F52;
+      --primary-hover: #EA8267;
+      --primary-fg: #1A110E;
+      --primary-tint: rgba(223, 111, 82, 0.14);
+      --primary-border: rgba(223, 111, 82, 0.35);
+      --gold: #DCA65A;
+      --success: #52B788;
+      --success-tint: rgba(82, 183, 136, 0.14);
+      --success-border: rgba(82, 183, 136, 0.32);
+      --warning: #E6A84C;
+      --warning-tint: rgba(230, 168, 76, 0.14);
+      --warning-border: rgba(230, 168, 76, 0.34);
+      --error: #E57373;
+      --error-tint: rgba(229, 115, 115, 0.14);
+      --error-border: rgba(229, 115, 115, 0.32);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+      --backdrop: rgba(8, 6, 5, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: var(--primary); text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--surface-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* ---- HEADER ---- */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .brand-en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand-np {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.2;
+      display: none;
+    }
+    @media (min-width: 640px) { .brand-sub { display: block; } }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    @media (min-width: 860px) { .nav-desktop { display: flex; } }
+
+    .nav-mobile {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      scrollbar-width: none;
+    }
+    .nav-mobile::-webkit-scrollbar { display: none; }
+    @media (min-width: 860px) { .nav-mobile { display: none; } }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s, color 0.16s;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255,255,255,0.22);
+      border-color: transparent;
+      color: var(--primary-fg);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      max-width: 210px;
+      transition: border-color 0.15s;
+    }
+    .user-pill:hover { border-color: var(--primary); }
+    @media (min-width: 640px) { .user-pill { display: flex; } }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* ---- MAIN & LAYOUT ---- */
+    main { padding: 20px 0 44px; }
+    .stack > * + * { margin-top: 16px; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- CARDS & SURFACES ---- */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .soft-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    /* ---- BUTTONS ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-success {
+      background: var(--success-tint);
+      border-color: var(--success-border);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .btn-danger:hover {
+      color: var(--error);
+      border-color: var(--error-border);
+      background: var(--error-tint);
+    }
+    .btn-toggle.on {
+      background: var(--primary-tint);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; padding: 11px 16px; font-size: 13px; }
+
+    /* ---- BADGES ---- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-tint); border-color: var(--primary-border); color: var(--primary); }
+    .badge-success { background: var(--success-tint); border-color: var(--success-border); color: var(--success); }
+    .badge-warning { background: var(--warning-tint); border-color: var(--warning-border); color: var(--warning); }
+    .badge-error { background: var(--error-tint); border-color: var(--error-border); color: var(--error); }
+
+    /* ---- FORM INPUTS ---- */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .input, .select {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); background: var(--surface); }
+    .select-inline {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+    }
+    .select-inline:focus { border-color: var(--primary); }
+
+    /* ---- HERO BANNER (Shareable Early-Access Pitch) ---- */
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--primary-tint), transparent 65%), var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 22px; } }
+    .hero-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 620px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ---- FILTER BAR & KPIs ---- */
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .filter-bar.mobile-hidden { display: none; }
+    @media (min-width: 640px) { .filter-bar.mobile-hidden { display: flex; } }
+    .filter-toggle-mobile { display: inline-flex; }
+    @media (min-width: 640px) { .filter-toggle-mobile { display: none; } }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* ---- MATCH GRID ---- */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) { .matches-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1020px) { .matches-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 13px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .match-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .match-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .match-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .match-sub { font-size: 12px; color: var(--text-muted); }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+    .ring-wrap { position: relative; width: 48px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .ring-wrap svg { width: 48px; height: 48px; transform: rotate(-90deg); }
+    .ring-num { position: absolute; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+
+    .prompt-q { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; }
+    .prompt-a { font-size: 13px; color: var(--text); line-height: 1.45; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+    .chip-accent { background: var(--primary-tint); border-color: transparent; color: var(--primary); font-weight: 500; }
+    .chip-btn {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      transition: all 0.14s;
+    }
+    .chip-btn.on { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 600; }
+
+    .match-foot { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
+    .match-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); }
+    .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    /* ---- PROFILE & COMPARE GRIDS ---- */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 920px) { .two-col-profile { grid-template-columns: 5fr 7fr; align-items: start; } }
+    @media (min-width: 680px) { .two-col-even { grid-template-columns: 1fr 1fr; } }
+    .three-col { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .three-col { grid-template-columns: repeat(3, 1fr); } }
+    .attrs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 420px) { .form-pair { grid-template-columns: 1fr; } }
+
+    .ayan-btn {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      text-align: left;
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .ayan-btn strong { display: block; color: var(--text); font-size: 12.5px; }
+    .ayan-btn.on { border-color: var(--primary); background: var(--primary-tint); color: var(--primary); }
+    .ayan-btn.on strong { color: var(--primary); }
+
+    /* ---- TABLES ---- */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 460px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-soft); }
+    th { background: var(--surface-soft); color: var(--text-muted); font-weight: 600; font-size: 12px; }
+    tr:last-child td { border-bottom: none; }
+    .text-right { text-align: right; }
+
+    /* ---- MODALS ---- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-dialog-sm { max-width: 520px; }
+    .modal-dialog-md { max-width: 680px; }
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body { padding: 18px; }
+
+    /* ---- FOOTER ---- */
+    .app-footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 36px;
+      color: var(--text-muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ---- TOAST ---- */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* ---- PRINT ---- */
+    @media print {
+      body * { visibility: hidden !important; }
+      #family-sheet-print, #family-sheet-print * { visibility: visible !important; }
+      #family-sheet-print {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 24px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-row">
+        <button class="brand" onclick="switchTab('matches')">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L20 12L12 22L4 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              <span class="brand-en">Lagan</span>
+              <span class="brand-np">लगन</span>
+            </div>
+            <div class="brand-sub">कुन्डलि जुराउने झन्झट नै परेन</div>
+          </div>
+        </button>
+
+        <nav class="nav-desktop" aria-label="Primary">
+          <button data-tab="matches" onclick="switchTab('matches')" class="tab-btn">
+            Matches <span id="nav-matches-count" class="tab-count">0</span>
+          </button>
+          <button data-tab="profile" onclick="switchTab('profile')" class="tab-btn">My Kundali</button>
+          <button data-tab="compare" onclick="switchTab('compare')" class="tab-btn">Check 2 Charts</button>
+          <button data-tab="connected" onclick="switchTab('connected')" class="tab-btn">
+            Connected <span id="nav-connected-count" class="tab-count">0</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn btn-sm" onclick="shareApp()" title="Share Lagan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span>Share</span>
+          </button>
+          <button class="icon-btn" onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle light/dark mode" aria-label="Toggle theme">
+            <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button class="user-pill" onclick="switchTab('profile')">
+            <span class="dot-live"></span>
+            <div style="min-width:0;">
+              <div id="header-user-name" class="truncate" style="font-size:12px;font-weight:600;">Aarav Sharma</div>
+              <div id="header-user-chart" class="truncate" style="font-size:11.5px;color:var(--text-muted);">Loading...</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-mobile" aria-label="Mobile">
+        <button data-tab="matches" onclick="switchTab('matches')" class="tab-btn">
+          Matches <span id="mnav-matches-count" class="tab-count">0</span>
+        </button>
+        <button data-tab="profile" onclick="switchTab('profile')" class="tab-btn">My Kundali</button>
+        <button data-tab="compare" onclick="switchTab('compare')" class="tab-btn">Check 2 Charts</button>
+        <button data-tab="connected" onclick="switchTab('connected')" class="tab-btn">
+          Connected <span id="mnav-connected-count" class="tab-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="container stack">
+
+    <!-- Compact Product Pitch + Early Access Strip -->
+    <section class="hero-strip">
+      <div>
+        <h1 class="hero-title">Compatibility-First Dating. <span style="color:var(--primary);">कुन्डलि पहिले, heartbreaks zero.</span></h1>
+        <p class="hero-sub">Enter authentic birth details once—Lagan pre-filters profiles using deterministic Ashta Koota (36-Guna) math, Dosha Parihar rules, and AI-assisted values fit.</p>
+      </div>
+      <div class="hero-ctas">
+        <button class="btn" onclick="switchTab('compare')">Check Any 2 Charts</button>
+        <button class="btn btn-primary" onclick="openWaitlistModal()">Join Early Access</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: MATCHES ==================== -->
+    <section id="view-matches" class="stack fade-in">
+      <div class="card">
+        <div class="summary-top">
+          <div style="min-width:0;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <h2 style="font-size:16px;font-weight:700;">Pre-Matched For Your Kundali</h2>
+              <span id="ayanamsa-pill" class="badge badge-primary">Lahiri / Drik Ganita</span>
+            </div>
+            <p id="matches-summary-line" style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">Calculating...</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm filter-toggle-mobile" onclick="toggleMobileFilters()">Filters</button>
+            <button class="btn btn-primary btn-sm" onclick="switchTab('profile')">Edit Birth Details</button>
+          </div>
+        </div>
+
+        <div id="matches-filters-bar" class="filter-bar mobile-hidden">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);">
+            Show:
+            <select id="filter-gender" class="select-inline" onchange="applyFilters()">
+              <option value="all">Everyone</option>
+              <option value="Woman">Women</option>
+              <option value="Man">Men</option>
+            </select>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);">
+            Min Guna:
+            <select id="filter-min-guna" class="select-inline" onchange="applyFilters()">
+              <option value="0">All scores</option>
+              <option value="18" selected>18+ / 36 (Acceptable)</option>
+              <option value="24">24+ / 36 (Strong)</option>
+              <option value="28">28+ / 36 (Exceptional)</option>
+            </select>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);">
+            Sort:
+            <select id="filter-sort" class="select-inline" onchange="applyFilters()">
+              <option value="overall">Best Overall Fit</option>
+              <option value="guna">Highest Guna Score</option>
+              <option value="vibe">Values &amp; Vibe Fit</option>
+              <option value="age">Age (Youngest first)</option>
+            </select>
+          </label>
+          <button id="toggle-parihar" class="btn btn-sm btn-toggle on" onclick="toggleBoolFilter('includeParihar')">Include Parihar</button>
+          <button id="toggle-manglik" class="btn btn-sm btn-toggle" onclick="toggleBoolFilter('manglikSafeOnly')">Manglik-Safe Only</button>
+          <button onclick="resetFilters()" style="margin-left:auto;font-size:12px;color:var(--text-muted);text-decoration:underline;">Reset</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Demo Pool</div>
+          <div id="kpi-pool-count" class="kpi-val">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">24+ Guna Fits</div>
+          <div id="kpi-high-count" class="kpi-val" style="color:var(--success);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Parihar Rescued</div>
+          <div id="kpi-parihar-count" class="kpi-val" style="color:var(--warning);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Best Match Guna</div>
+          <div id="kpi-best-guna" class="kpi-val" style="color:var(--primary);">—</div>
+        </div>
+      </div>
+
+      <div id="matches-grid" class="matches-grid"></div>
+
+      <div id="matches-empty" class="card hidden" style="text-align:center;padding:36px 20px;">
+        <h3 style="font-size:15px;font-weight:700;">No profiles match your strict filters</h3>
+        <p style="font-size:13px;color:var(--text-muted);max-width:440px;margin:8px auto 16px;">
+          This demonstrates the classic cold-start challenge in Kundali dating. Lower Minimum Guna to 18+ or enable Dosha Parihar to expand the pool.
+        </p>
+        <button class="btn btn-primary" onclick="relaxFilters()">Smart Relax Filters (18+ &amp; Parihar)</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MY KUNDALI ==================== -->
+    <section id="view-profile" class="hidden fade-in">
+      <div class="two-col two-col-profile">
+        <div class="card stack">
+          <div>
+            <h2 style="font-size:16px;font-weight:700;">My Authentic Birth Details</h2>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">Enter your own details—every match card updates live on your device. Nothing leaves your browser.</p>
+          </div>
+          <form id="user-form" onsubmit="saveUserProfile(event)" class="stack">
+            <div class="form-pair">
+              <label class="field">
+                <span class="field-label">Display Name</span>
+                <input id="u-name" class="input" type="text" required />
+              </label>
+              <label class="field">
+                <span class="field-label">I am</span>
+                <select id="u-gender" class="select">
+                  <option value="Man">Man</option>
+                  <option value="Woman">Woman</option>
+                  <option value="Non-binary">Non-binary</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-pair">
+              <label class="field">
+                <span class="field-label"><span>Birth Date (AD)</span><span id="u-bs-preview" style="color:var(--primary);font-weight:500;">≈ BS</span></span>
+                <input id="u-date" class="input" type="date" required oninput="updateLiveProfilePreview()" />
+              </label>
+              <label class="field">
+                <span class="field-label">Birth Time (Local)</span>
+                <input id="u-time" class="input" type="time" required oninput="updateLiveProfilePreview()" />
+              </label>
+            </div>
+            <div class="form-pair">
+              <label class="field">
+                <span class="field-label">Birth Place</span>
+                <select id="u-city" class="select" onchange="updateLiveProfilePreview()"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">Time Confidence</span>
+                <select id="u-conf" class="select" onchange="updateLiveProfilePreview()">
+                  <option value="Exact Cheena / Hospital">Exact (Cheena / Hospital)</option>
+                  <option value="Approximate (±30 min)">Approximate (±30 min)</option>
+                  <option value="Unknown (Rashi only)">Unknown (Rashi-based only)</option>
+                </select>
+              </label>
+            </div>
+            <div class="field">
+              <span class="field-label">Ayanamsa / Panchang Convention</span>
+              <div class="form-pair">
+                <button type="button" id="btn-ayan-lahiri" class="ayan-btn on" onclick="setAyanamsa('lahiri')">
+                  <strong>Lahiri / Drik</strong>Standard modern
+                </button>
+                <button type="button" id="btn-ayan-surya" class="ayan-btn" onclick="setAyanamsa('surya')">
+                  <strong>Surya Siddhanta</strong>Traditional Nepali
+                </button>
+              </div>
+            </div>
+            <label class="field">
+              <span class="field-label">Relationship Intent</span>
+              <select id="u-intent" class="select">
+                <option value="Marriage in 1–2 yrs">Marriage in 1–2 yrs</option>
+                <option value="Serious & slow">Serious &amp; slow</option>
+                <option value="Family-ready dating">Family-ready dating</option>
+              </select>
+            </label>
+            <div class="field">
+              <span class="field-label">Lifestyle &amp; Values (drives Vibe Fit)</span>
+              <div id="u-interests-chips" class="chip-row"></div>
+            </div>
+            <div class="soft-box" style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--text-muted);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span><strong style="color:var(--text);">Privacy-first:</strong> In the live app, raw birth date, time &amp; place stay encrypted and hidden from strangers. Only compatibility badges show before mutual match.</span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Compute Kundali &amp; Show Matches</button>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card stack">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <h3 style="font-size:16px;font-weight:700;">Your Computed Janma Kundali</h3>
+                <p id="my-chart-subtitle" style="font-size:12px;color:var(--text-muted);margin-top:2px;"></p>
+              </div>
+              <span id="my-manglik-badge" class="badge"></span>
+            </div>
+            <div class="two-col two-col-even" style="align-items:center;">
+              <div class="soft-box" style="display:flex;align-items:center;justify-content:center;">
+                <div id="my-kundali-svg" style="width:100%;max-width:260px;"></div>
+              </div>
+              <div id="my-attributes-grid" class="attrs-grid"></div>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3 style="font-size:14.5px;font-weight:700;">Sidereal Planetary Positions</h3>
+              <span id="my-ayan-deg" class="mono" style="font-size:12px;color:var(--text-muted);"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Graha</th>
+                    <th>Rashi</th>
+                    <th>Degree</th>
+                    <th>Nakshatra (Pada)</th>
+                    <th class="text-right">House</th>
+                  </tr>
+                </thead>
+                <tbody id="my-planets-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CHECK 2 CHARTS ==================== -->
+    <section id="view-compare" class="hidden stack fade-in">
+      <div class="card stack">
+        <div class="summary-top">
+          <div>
+            <h2 style="font-size:16px;font-weight:700;">Quick Kundali Milan (Any 2 Birth Charts)</h2>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">Check real 36-Guna compatibility and generate a direct shareable link for WhatsApp or parents.</p>
+          </div>
+          <div class="chip-row">
+            <button class="btn btn-sm" onclick="loadComparePreset(0)">High Fit (32/36)</button>
+            <button class="btn btn-sm" onclick="loadComparePreset(1)">Both Manglik</button>
+            <button class="btn btn-sm" onclick="loadComparePreset(2)">Nadi Parihar</button>
+          </div>
+        </div>
+
+        <div class="two-col two-col-even">
+          <div class="soft-box stack" style="gap:10px;">
+            <div style="font-size:12.5px;font-weight:700;">Person A</div>
+            <input id="c-a-name" class="input" type="text" value="Aarav" oninput="runCompareTool()" placeholder="Name" />
+            <div class="form-pair">
+              <input id="c-a-date" class="input" type="date" value="1997-08-14" oninput="runCompareTool()" />
+              <input id="c-a-time" class="input" type="time" value="06:45" oninput="runCompareTool()" />
+            </div>
+            <select id="c-a-city" class="select" onchange="runCompareTool()"></select>
+          </div>
+
+          <div class="soft-box stack" style="gap:10px;">
+            <div style="font-size:12.5px;font-weight:700;">Person B</div>
+            <input id="c-b-name" class="input" type="text" value="Aayusha" oninput="runCompareTool()" placeholder="Name" />
+            <div class="form-pair">
+              <input id="c-b-date" class="input" type="date" value="1998-03-11" oninput="runCompareTool()" />
+              <input id="c-b-time" class="input" type="time" value="10:15" oninput="runCompareTool()" />
+            </div>
+            <select id="c-b-city" class="select" onchange="runCompareTool()"></select>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+          <button class="btn btn-sm" onclick="copyCompareShareLink()">Copy Direct Result Link</button>
+          <button class="btn btn-primary btn-sm" onclick="shareCompareWhatsApp()">Share Result on WhatsApp</button>
+        </div>
+      </div>
+
+      <div id="compare-result-container"></div>
+    </section>
+
+    <!-- ==================== TAB 4: CONNECTED ==================== -->
+    <section id="view-connected" class="hidden stack fade-in">
+      <div class="card stack">
+        <div>
+          <h2 style="font-size:16px;font-weight:700;">Your Connections &amp; Family-Ready Shortlist</h2>
+          <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">Mutual matches unlock AI icebreakers, side-by-side charts, and printable Milan sheets for parents.</p>
+        </div>
+        <div id="connected-list" class="two-col two-col-even"></div>
+        <div id="connected-empty" style="text-align:center;padding:28px 12px;">
+          <h3 style="font-size:14.5px;font-weight:700;">No connections yet</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 14px;">Browse Matches and click <strong>Connect</strong> on any profile you like.</p>
+          <button class="btn btn-primary" onclick="switchTab('matches')">Browse Matches</button>
+        </div>
+      </div>
+
+      <div id="passed-section" class="card hidden stack">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:14px;font-weight:700;">Passed Profiles</h3>
+          <button onclick="restoreAllPassed()" style="font-size:12px;color:var(--primary);text-decoration:underline;">Restore All</button>
+        </div>
+        <div id="passed-list" class="chip-row"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span><strong>Lagan MVP Prototype</strong> — Deterministic Jean Meeus solar/lunar + Keplerian ephemeris (Lahiri &amp; Surya Siddhanta offset). Production uses Swiss Ephemeris (<code>pyswisseph</code>) + certified Nepali Patro BS conversion.</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot-live"></span> 100% client-side privacy demo</span>
+    </footer>
+  </main>
+
+  <!-- ==================== MODAL: DETAILED MILAN REPORT ==================== -->
+  <div id="milan-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modal-title" class="truncate" style="font-size:15px;font-weight:700;">Kundali Milan Report</h3>
+        <button class="icon-btn" onclick="closeMilanModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="milan-modal-body" class="modal-body stack"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FAMILY-READY SHEET ==================== -->
+  <div id="family-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fam-title">
+    <div id="family-sheet-print" class="modal-dialog modal-dialog-md">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;">Lagan (लगन) • Verification Summary</div>
+          <h3 id="fam-title" style="font-size:17px;font-weight:700;margin-top:2px;">Family-Ready Kundali Milan Sheet</h3>
+          <p id="fam-meta" style="font-size:12px;color:var(--text-muted);margin-top:2px;"></p>
+        </div>
+        <button class="icon-btn no-print" onclick="closeFamilyModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <div id="family-modal-body" class="stack"></div>
+        <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--border-soft);">
+          <button class="btn" onclick="copyFamilySummary()">Copy Text Summary</button>
+          <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: WAITLIST / EARLY ACCESS ==================== -->
+  <div id="waitlist-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wl-heading">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-head">
+        <div>
+          <h3 id="wl-heading" style="font-size:16px;font-weight:700;">Join Lagan Early Access</h3>
+          <p style="font-size:12px;color:var(--text-muted);">Be first when we launch real matches in Nepal &amp; diaspora.</p>
+        </div>
+        <button class="icon-btn" onclick="closeWaitlistModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <form id="waitlist-form" onsubmit="submitWaitlist(event)" class="stack" style="gap:12px;">
+          <label class="field">
+            <span class="field-label">Your Name</span>
+            <input id="wl-name" class="input" type="text" required placeholder="e.g. Pratiksha Thapa" />
+          </label>
+          <label class="field">
+            <span class="field-label">Email or WhatsApp Number</span>
+            <input id="wl-contact" class="input" type="text" required placeholder="you@email.com or +977 98..." />
+          </label>
+          <div class="form-pair">
+            <label class="field">
+              <span class="field-label">Current City</span>
+              <input id="wl-city" class="input" type="text" required placeholder="Kathmandu / Sydney / London" />
+            </label>
+            <label class="field">
+              <span class="field-label">Looking For</span>
+              <select id="wl-intent" class="select">
+                <option value="Marriage in 1–2 yrs">Marriage in 1–2 yrs</option>
+                <option value="Serious relationship">Serious relationship</option>
+                <option value="Just testing / Feedback">Just testing / Feedback</option>
+              </select>
+            </label>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted);">
+            Demo note: Entries currently save locally on your device. Connect a free Formspree or Google Form URL in <code>WAITLIST_ENDPOINT</code> inside <code>index.html</code> to collect real signups.
+          </p>
+          <button type="submit" class="btn btn-primary btn-block">Reserve My Spot</button>
+        </form>
+        <div id="waitlist-saved" class="hidden soft-box" style="text-align:center;padding:20px;">
+          <div style="font-size:15px;font-weight:700;color:var(--success);">You’re on the list! 🎉</div>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 14px;">Share Lagan with one friend who’s tired of hearing “कुन्डलि मिलेन”.</p>
+          <button class="btn btn-primary" onclick="shareApp()">Share on WhatsApp / Copy Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+  // Optional: Paste a Formspree or Google Apps Script webhook URL to collect real waitlist signups
+  const WAITLIST_ENDPOINT = '';
+
+  // =========================================================================
+  // 1. REFERENCE DATA
+  // =========================================================================
+  const CITIES = [
+    { id: 'kathmandu', name: 'Kathmandu, Nepal', lat: 27.7172, lon: 85.3240, tz: 5.75 },
+    { id: 'lalitpur', name: 'Lalitpur (Patan), Nepal', lat: 27.6588, lon: 85.3247, tz: 5.75 },
+    { id: 'bhaktapur', name: 'Bhaktapur, Nepal', lat: 27.6710, lon: 85.4298, tz: 5.75 },
+    { id: 'pokhara', name: 'Pokhara, Nepal', lat: 28.2096, lon: 83.9856, tz: 5.75 },
+    { id: 'biratnagar', name: 'Biratnagar, Nepal', lat: 26.4525, lon: 87.2718, tz: 5.75 },
+    { id: 'bharatpur', name: 'Bharatpur (Chitwan), Nepal', lat: 27.6833, lon: 84.4333, tz: 5.75 },
+    { id: 'butwal', name: 'Butwal, Nepal', lat: 27.7006, lon: 83.4484, tz: 5.75 },
+    { id: 'dharan', name: 'Dharan, Nepal', lat: 26.8125, lon: 87.2836, tz: 5.75 },
+    { id: 'birgunj', name: 'Birgunj, Nepal', lat: 27.0104, lon: 84.8774, tz: 5.75 },
+    { id: 'nepalgunj', name: 'Nepalgunj, Nepal', lat: 28.0500, lon: 81.6167, tz: 5.75 },
+    { id: 'sydney', name: 'Sydney, Australia', lat: -33.8688, lon: 151.2093, tz: 10.0 },
+    { id: 'london', name: 'London, UK', lat: 51.5072, lon: -0.1276, tz: 0.0 },
+    { id: 'newyork', name: 'New York, USA', lat: 40.7128, lon: -74.0060, tz: -5.0 },
+    { id: 'dallas', name: 'Dallas, USA', lat: 32.7767, lon: -96.7970, tz: -6.0 },
+    { id: 'toronto', name: 'Toronto, Canada', lat: 43.6532, lon: -79.3832, tz: -5.0 },
+    { id: 'tokyo', name: 'Tokyo, Japan', lat: 35.6762, lon: 139.6503, tz: 9.0 },
+    { id: 'mumbai', name: 'Mumbai, India', lat: 19.0760, lon: 72.8777, tz: 5.5 },
+    { id: 'delhi', name: 'New Delhi, India', lat: 28.6139, lon: 77.2090, tz: 5.5 }
+  ];
+
+  const RASHIS = [
+    { en: 'Aries', sa: 'Mesha', np: 'मेष', lord: 'Mars', elem: 'Fire', varna: 2 },
+    { en: 'Taurus', sa: 'Vrishabha', np: 'वृष', lord: 'Venus', elem: 'Earth', varna: 1 },
+    { en: 'Gemini', sa: 'Mithuna', np: 'मिथुन', lord: 'Mercury', elem: 'Air', varna: 0 },
+    { en: 'Cancer', sa: 'Karka', np: 'कर्कट', lord: 'Moon', elem: 'Water', varna: 3 },
+    { en: 'Leo', sa: 'Simha', np: 'सिंह', lord: 'Sun', elem: 'Fire', varna: 2 },
+    { en: 'Virgo', sa: 'Kanya', np: 'कन्या', lord: 'Mercury', elem: 'Earth', varna: 1 },
+    { en: 'Libra', sa: 'Tula', np: 'तुला', lord: 'Venus', elem: 'Air', varna: 0 },
+    { en: 'Scorpio', sa: 'Vrishchika', np: 'वृश्चिक', lord: 'Mars', elem: 'Water', varna: 3 },
+    { en: 'Sagittarius', sa: 'Dhanu', np: 'धनु', lord: 'Jupiter', elem: 'Fire', varna: 2 },
+    { en: 'Capricorn', sa: 'Makara', np: 'मकर', lord: 'Saturn', elem: 'Earth', varna: 1 },
+    { en: 'Aquarius', sa: 'Kumbha', np: 'कुम्भ', lord: 'Saturn', elem: 'Air', varna: 0 },
+    { en: 'Pisces', sa: 'Meena', np: 'मीन', lord: 'Jupiter', elem: 'Water', varna: 3 }
+  ];
+
+  const VARNA_NAMES = ['Shudra', 'Vaishya', 'Kshatriya', 'Brahmin'];
+  const NAKSHATRAS = [
+    'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra',
+    'Punarvasu', 'Pushya', 'Ashlesha', 'Magha', 'Purva Phalguni', 'Uttara Phalguni',
+    'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+    'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishtha', 'Shatabhisha',
+    'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+  ];
+  const NADI_NAMES = ['Adi', 'Madhya', 'Antya'];
+  const NAK_NADI = [0,1,2, 2,1,0, 0,1,2, 2,1,0, 0,1,2, 2,1,0, 0,1,2, 2,1,0, 0,1,2];
+  const GANA_NAMES = ['Deva', 'Manushya', 'Rakshasa'];
+  const NAK_GANA = [0,1,2, 1,0,1, 0,0,2, 2,1,1, 0,2,0, 2,0,2, 2,1,1, 0,2,2, 1,1,0];
+  const YONI_NAMES = ['Horse','Elephant','Sheep','Serpent','Dog','Cat','Rat','Cow','Buffalo','Tiger','Deer','Monkey','Mongoose','Lion'];
+  const NAK_YONI = [0,1,2, 3,3,4, 5,2,5, 6,6,7, 8,9,8, 9,10,10, 4,11,12, 11,13,0, 13,7,1];
+  const YONI_MATRIX = [
+    [4,2,2,3,2,2,2,1,0,1,2,2,2,1],
+    [2,4,3,3,2,2,2,2,3,1,2,3,2,0],
+    [2,3,4,2,1,2,1,3,3,1,2,0,3,1],
+    [3,3,2,4,2,1,1,1,1,2,2,2,0,2],
+    [2,2,1,2,4,2,1,2,2,1,0,2,1,1],
+    [2,2,2,1,2,4,0,2,2,1,3,3,2,1],
+    [2,2,1,1,1,0,4,2,2,2,2,2,1,2],
+    [1,2,3,1,2,2,2,4,3,0,3,2,2,1],
+    [0,3,3,1,2,2,2,3,4,1,2,2,2,1],
+    [1,1,1,2,1,1,2,0,1,4,1,1,2,1],
+    [2,2,2,2,0,3,2,3,2,1,4,2,2,1],
+    [2,3,0,2,2,3,2,2,2,1,2,4,3,2],
+    [2,2,3,0,1,2,1,2,2,2,2,3,4,2],
+    [1,0,1,2,1,1,2,1,1,1,1,2,2,4]
+  ];
+  const VASHYA_NAMES = ['Chatushpad', 'Manav', 'Jalchar', 'Vanchar', 'Keet'];
+  const VASHYA_MATRIX = [
+    [2, 1, 1, 0, 1],
+    [1, 2, 1.5, 0, 1],
+    [1, 1.5, 2, 0.5, 1],
+    [0, 0, 0.5, 2, 0],
+    [1, 1, 1, 0, 2]
+  ];
+  const PLANET_REL = {
+    Sun:     { Sun:'same', Moon:'friend', Mars:'friend', Mercury:'neutral', Jupiter:'friend', Venus:'enemy', Saturn:'enemy' },
+    Moon:    { Sun:'friend', Moon:'same', Mars:'neutral', Mercury:'friend', Jupiter:'neutral', Venus:'neutral', Saturn:'neutral' },
+    Mars:    { Sun:'friend', Moon:'friend', Mars:'same', Mercury:'enemy', Jupiter:'friend', Venus:'neutral', Saturn:'neutral' },
+    Mercury: { Sun:'friend', Moon:'enemy', Mars:'neutral', Mercury:'same', Jupiter:'neutral', Venus:'friend', Saturn:'neutral' },
+    Jupiter: { Sun:'friend', Moon:'friend', Mars:'friend', Mercury:'enemy', Jupiter:'same', Venus:'enemy', Saturn:'neutral' },
+    Venus:   { Sun:'enemy', Moon:'enemy', Mars:'neutral', Mercury:'friend', Jupiter:'neutral', Venus:'same', Saturn:'friend' },
+    Saturn:  { Sun:'enemy', Moon:'enemy', Mars:'enemy', Mercury:'friend', Jupiter:'neutral', Venus:'friend', Saturn:'same' }
+  };
+  const INTEREST_OPTIONS = ['Mountain treks','Nepali foodie','Tech / Startup','Art & Music','Family-oriented','Fitness','Travel','Reading','Coffee culture','Mindfulness'];
+
+  // =========================================================================
+  // 2. DETERMINISTIC EPHEMERIS ENGINE
+  // =========================================================================
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const norm360 = (x) => ((x % 360) + 360) % 360;
+
+  function toJulianDay(y, m, d, utHours) {
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + utHours / 24 + B - 1524.5;
+  }
+
+  function getAyanamsa(jd, sys) {
+    const lahiri = 23.857083 + (50.29 / 3600.0) * ((jd - 2451545.0) / 365.25);
+    return sys === 'surya' ? lahiri + 0.90 : lahiri;
+  }
+
+  function sunTropicalLon(T) {
+    const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+    const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T) * DEG;
+    const C = (1.914602 - 0.004817 * T) * Math.sin(M)
+            + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+            + 0.000289 * Math.sin(3 * M);
+    return norm360(L0 + C);
+  }
+
+  function moonTropicalLon(T) {
+    const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T);
+    const D  = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T) * DEG;
+    const M  = norm360(357.5291092 + 35999.0502909 * T - 0.0001536 * T * T) * DEG;
+    const Mp = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T) * DEG;
+    const F  = norm360(93.2720950  + 483202.0175233 * T - 0.0036539 * T * T) * DEG;
+    const E = 1 - 0.002516 * T;
+    const sumL = 6.288774 * Math.sin(Mp) + 1.274027 * Math.sin(2*D - Mp) + 0.658314 * Math.sin(2*D)
+      + 0.213618 * Math.sin(2*Mp) - 0.185116 * E * Math.sin(M) - 0.114332 * Math.sin(2*F)
+      + 0.058793 * Math.sin(2*D - 2*Mp) + 0.057066 * E * Math.sin(2*D - M - Mp) + 0.053322 * Math.sin(2*D + Mp)
+      + 0.045758 * E * Math.sin(2*D - M) - 0.040923 * E * Math.sin(M - Mp) - 0.034720 * Math.sin(D)
+      - 0.030383 * E * Math.sin(M + Mp) + 0.015327 * Math.sin(2*D - 2*F) - 0.012528 * Math.sin(Mp + 2*F)
+      + 0.010980 * Math.sin(Mp - 2*F) + 0.010675 * Math.sin(4*D - Mp) + 0.010034 * Math.sin(3*Mp);
+    return norm360(Lp + sumL);
+  }
+
+  const ORBITAL = {
+    Mercury: { a: 0.38709927, e: 0.20563593, L0: 252.25032350, Lr: 149472.67411175, w0: 77.45779628, wr: 0.16047689 },
+    Venus:   { a: 0.72333566, e: 0.00677672, L0: 181.97909950, Lr: 58517.81538729,  w0: 131.60246718, wr: 0.00268329 },
+    Earth:   { a: 1.00000261, e: 0.01671123, L0: 100.46457166, Lr: 35999.37244981,  w0: 102.93768193, wr: 0.32327364 },
+    Mars:    { a: 1.52371034, e: 0.09339410, L0: -4.55343205,  Lr: 19140.30268499,  w0: -23.94362959, wr: 0.44441088 },
+    Jupiter: { a: 5.20288700, e: 0.04838624, L0: 34.39644051,  Lr: 3034.74612775,   w0: 14.72847983, wr: 0.21252668 },
+    Saturn:  { a: 9.53667594, e: 0.05386179, L0: 49.95424423,  Lr: 1222.49362201,   w0: 92.59887831, wr: -0.41897216 }
+  };
+
+  function helioXY(name, T) {
+    const o = ORBITAL[name];
+    const L = norm360(o.L0 + o.Lr * T);
+    const w = norm360(o.w0 + o.wr * T);
+    const M = norm360(L - w) * DEG;
+    let E = M;
+    for (let i = 0; i < 6; i++) E = E - (E - o.e * Math.sin(E) - M) / (1 - o.e * Math.cos(E));
+    const xO = o.a * (Math.cos(E) - o.e), yO = o.a * Math.sqrt(1 - o.e * o.e) * Math.sin(E);
+    const wr = w * DEG;
+    return { x: xO * Math.cos(wr) - yO * Math.sin(wr), y: xO * Math.sin(wr) + yO * Math.cos(wr) };
+  }
+
+  function planetTropicalLon(name, T) {
+    const p = helioXY(name, T), e = helioXY('Earth', T);
+    return norm360(Math.atan2(p.y - e.y, p.x - e.x) * RAD);
+  }
+
+  function ascendantTropicalLon(jd, T, lat, lon) {
+    const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T);
+    const ramc = norm360(gmst + lon) * DEG;
+    const eps = (23.439291 - 0.0130042 * T) * DEG;
+    return norm360(Math.atan2(Math.cos(ramc), -(Math.sin(eps) * Math.tan(lat * DEG) + Math.cos(eps) * Math.sin(ramc))) * RAD);
+  }
+
+  function getVashyaGroup(moonLon) {
+    const r = Math.floor(moonLon / 30), degIn = moonLon % 30;
+    if (r === 0 || r === 1) return 0;
+    if (r === 2 || r === 5 || r === 6 || r === 10) return 1;
+    if (r === 3 || r === 11) return 2;
+    if (r === 4) return 3;
+    if (r === 7) return 4;
+    if (r === 8) return degIn < 15 ? 1 : 0;
+    if (r === 9) return degIn < 15 ? 0 : 2;
+    return 1;
+  }
+
+  function computeChart(dateStr, timeStr, cityId, ayanamsaSystem = 'lahiri') {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const [hh, mm] = (timeStr || '12:00').split(':').map(Number);
+    const city = CITIES.find(c => c.id === cityId) || CITIES[0];
+    const jd = toJulianDay(y, m, d, hh + mm / 60 - city.tz);
+    const T = (jd - 2451545.0) / 36525.0;
+    const ayan = getAyanamsa(jd, ayanamsaSystem);
+    const lagnaLon = norm360(ascendantTropicalLon(jd, T, city.lat, city.lon) - ayan);
+    const lagnaSign = Math.floor(lagnaLon / 30);
+
+    const raw = [
+      { key: 'Su', name: 'Sun', trop: sunTropicalLon(T) },
+      { key: 'Mo', name: 'Moon', trop: moonTropicalLon(T) },
+      { key: 'Ma', name: 'Mars', trop: planetTropicalLon('Mars', T) },
+      { key: 'Me', name: 'Mercury', trop: planetTropicalLon('Mercury', T) },
+      { key: 'Ju', name: 'Jupiter', trop: planetTropicalLon('Jupiter', T) },
+      { key: 'Ve', name: 'Venus', trop: planetTropicalLon('Venus', T) },
+      { key: 'Sa', name: 'Saturn', trop: planetTropicalLon('Saturn', T) },
+      { key: 'Ra', name: 'Rahu', trop: norm360(125.04452 - 1934.136261 * T) }
+    ];
+    raw.push({ key: 'Ke', name: 'Ketu', trop: norm360(raw[7].trop + 180) });
+
+    const planets = raw.map(p => {
+      const lon = norm360(p.trop - ayan);
+      const rashi = Math.floor(lon / 30);
+      return {
+        key: p.key, name: p.name, lon, rashi,
+        degInSign: lon % 30,
+        nakIdx: Math.floor(lon / (360 / 27)),
+        pada: Math.floor((lon % (360 / 27)) / (360 / 108)) + 1,
+        house: ((rashi - lagnaSign + 12) % 12) + 1
+      };
+    });
+
+    const moon = planets[1], mars = planets[2];
+    const marsHouseFromLagna = mars.house;
+    const marsHouseFromMoon = ((mars.rashi - moon.rashi + 12) % 12) + 1;
+    const mHouses = [1, 2, 4, 7, 8, 12];
+    const isML = mHouses.includes(marsHouseFromLagna);
+    const isMM = mHouses.includes(marsHouseFromMoon);
+    const isManglik = isML || isMM;
+    const manglikLevel = isML && isMM ? 'Strong' : (isManglik ? 'Mild' : 'No');
+
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
+
+    return {
+      dateStr, timeStr, city, ayanamsaSystem, ayan, age,
+      lagnaLon, lagnaSign, rashi: moon.rashi, moonLon: moon.lon,
+      nakIdx: moon.nakIdx, pada: moon.pada,
+      nadi: NAK_NADI[moon.nakIdx], gana: NAK_GANA[moon.nakIdx],
+      yoni: NAK_YONI[moon.nakIdx], vashya: getVashyaGroup(moon.lon),
+      varna: RASHIS[moon.rashi].varna,
+      isManglik, isManglikLagna: isML, manglikLevel,
+      marsHouseFromLagna, marsHouseFromMoon, planets
+    };
+  }
+
+  function approxBSLabel(dateStr) {
+    if (!dateStr) return '';
+    const [y, m] = dateStr.split('-').map(Number);
+    const bsYear = m >= 4 ? y + 57 : y + 56;
+    const months = ['Baisakh','Jestha','Ashadh','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
+    return `≈ ${months[(m + 8) % 12]} ${bsYear} BS`;
+  }
+
+  // =========================================================================
+  // 3. ASHTA KOOTA (36-POINT) MILAN + PARIHAR
+  // =========================================================================
+  function computeMilan(c1, c2) {
+    const varnaPts = c1.varna >= c2.varna ? 1 : 0.5;
+    const vashyaPts = VASHYA_MATRIX[c1.vashya][c2.vashya];
+    const d12 = ((c2.nakIdx - c1.nakIdx + 27) % 27) + 1;
+    const d21 = ((c1.nakIdx - c2.nakIdx + 27) % 27) + 1;
+    const badTara = [3, 5, 7];
+    const t1 = !badTara.includes(d12 % 9), t2 = !badTara.includes(d21 % 9);
+    const taraPts = (t1 && t2) ? 3 : ((t1 || t2) ? 1.5 : 0);
+    const yoniPts = YONI_MATRIX[c1.yoni][c2.yoni];
+
+    const l1 = RASHIS[c1.rashi].lord, l2 = RASHIS[c2.rashi].lord;
+    const r12 = PLANET_REL[l1][l2], r21 = PLANET_REL[l2][l1];
+    let maitriPts = 0;
+    if (l1 === l2 || (r12 === 'friend' && r21 === 'friend')) maitriPts = 5;
+    else if ((r12 === 'friend' && r21 === 'neutral') || (r12 === 'neutral' && r21 === 'friend')) maitriPts = 4;
+    else if (r12 === 'neutral' && r21 === 'neutral') maitriPts = 3;
+    else if ((r12 === 'friend' && r21 === 'enemy') || (r12 === 'enemy' && r21 === 'friend')) maitriPts = 1;
+    else if ((r12 === 'neutral' && r21 === 'enemy') || (r12 === 'enemy' && r21 === 'neutral')) maitriPts = 0.5;
+
+    const g1 = c1.gana, g2 = c2.gana;
+    let ganaPts = 0;
+    if (g1 === g2) ganaPts = 6;
+    else if ((g1 === 0 && g2 === 1) || (g1 === 1 && g2 === 0)) ganaPts = 5;
+    else if ((g1 === 0 && g2 === 2) || (g1 === 2 && g2 === 0)) ganaPts = 1;
+
+    const rDist = ((c2.rashi - c1.rashi + 12) % 12) + 1;
+    const isBhakootBad = [2, 12, 5, 9, 6, 8].includes(rDist);
+    const bhakootPts = isBhakootBad ? 0 : 7;
+    let bhakootParihar = null;
+    if (isBhakootBad) {
+      if (l1 === l2) bhakootParihar = `Same Rashi lord (${l1}) cancels Bhakoot dosha.`;
+      else if (r12 === 'friend' && r21 === 'friend') bhakootParihar = `Mutual friendship (${l1} & ${l2}) mitigates Bhakoot dosha.`;
+      else if (t1 && t2 && maitriPts >= 3) bhakootParihar = `Favorable Tara & Graha Maitri reduce Bhakoot friction.`;
+    }
+
+    const isSameNadi = c1.nadi === c2.nadi;
+    const nadiPts = isSameNadi ? 0 : 8;
+    let nadiParihar = null;
+    if (isSameNadi) {
+      if (c1.rashi === c2.rashi && c1.nakIdx !== c2.nakIdx) nadiParihar = `Same Rashi (${RASHIS[c1.rashi].sa}) with different Nakshatras cancels Nadi dosha.`;
+      else if (c1.nakIdx === c2.nakIdx && c1.rashi !== c2.rashi) nadiParihar = `Same Nakshatra across different Rashis cancels Nadi dosha.`;
+      else if (c1.nakIdx === c2.nakIdx && c1.pada !== c2.pada) nadiParihar = `Same Nakshatra with different Pada (${c1.pada} vs ${c2.pada}) grants classic Parihar.`;
+    }
+
+    const total = +(varnaPts + vashyaPts + taraPts + yoniPts + maitriPts + ganaPts + bhakootPts + nadiPts).toFixed(1);
+    let manglikStatus = 'safe', manglikLabel = 'No Manglik Dosha';
+    if (c1.isManglik && c2.isManglik) { manglikStatus = 'balanced'; manglikLabel = 'Both Manglik • Balanced'; }
+    else if (c1.isManglik !== c2.isManglik) {
+      const mOne = c1.isManglik ? c1 : c2;
+      if (mOne.manglikLevel === 'Mild') { manglikStatus = 'parihar'; manglikLabel = 'Mild Manglik • Mitigable'; }
+      else { manglikStatus = 'warn'; manglikLabel = 'Manglik Mismatch'; }
+    }
+
+    const pariharCount = (nadiParihar ? 1 : 0) + (bhakootParihar ? 1 : 0);
+    const hasUncancelledNadi = isSameNadi && !nadiParihar;
+    const effectiveScore = +(total + (nadiParihar ? 4 : 0) + (bhakootParihar ? 3 : 0)).toFixed(1);
+
+    let verdict = 'Proceed with Jyotishi Review', verdictTone = 'warning';
+    if (total >= 28 && manglikStatus !== 'warn' && !hasUncancelledNadi) { verdict = 'Exceptional Vedic Match'; verdictTone = 'success'; }
+    else if (total >= 24 && manglikStatus !== 'warn' && !hasUncancelledNadi) { verdict = 'Strong Recommended Match'; verdictTone = 'success'; }
+    else if (total >= 18 && !hasUncancelledNadi && manglikStatus !== 'warn') { verdict = pariharCount ? 'Compatible (Parihar Applied)' : 'Compatible Match'; verdictTone = 'success'; }
+    else if (total < 18 && !pariharCount) { verdict = 'Below Traditional Threshold'; verdictTone = 'error'; }
+
+    const kootas = [
+      { name: 'Varna', max: 1, score: varnaPts, a: VARNA_NAMES[c1.varna], b: VARNA_NAMES[c2.varna], note: 'Values & ego alignment' },
+      { name: 'Vashya', max: 2, score: vashyaPts, a: VASHYA_NAMES[c1.vashya], b: VASHYA_NAMES[c2.vashya], note: 'Mutual pull & balance' },
+      { name: 'Tara', max: 3, score: taraPts, a: NAKSHATRAS[c1.nakIdx], b: NAKSHATRAS[c2.nakIdx], note: 'Destiny & well-being' },
+      { name: 'Yoni', max: 4, score: yoniPts, a: YONI_NAMES[c1.yoni], b: YONI_NAMES[c2.yoni], note: 'Physical & emotional chemistry' },
+      { name: 'Graha Maitri', max: 5, score: maitriPts, a: l1, b: l2, note: 'Mental wavelength & friendship' },
+      { name: 'Gana', max: 6, score: ganaPts, a: GANA_NAMES[g1], b: GANA_NAMES[g2], note: 'Temperament & conflict style' },
+      { name: 'Bhakoot', max: 7, score: bhakootPts, a: RASHIS[c1.rashi].sa, b: RASHIS[c2.rashi].sa, note: bhakootParihar ? `Parihar: ${bhakootParihar}` : 'Long-term emotional harmony', parihar: !!bhakootParihar },
+      { name: 'Nadi', max: 8, score: nadiPts, a: NADI_NAMES[c1.nadi], b: NADI_NAMES[c2.nadi], note: nadiParihar ? `Parihar: ${nadiParihar}` : 'Vitality & lineage energy', parihar: !!nadiParihar }
+    ];
+
+    return { total, effectiveScore, kootas, verdict, verdictTone, manglikStatus, manglikLabel, nadiParihar, bhakootParihar, hasUncancelledNadi, pariharCount };
+  }
+
+  function computeVibeFit(userInterests, userIntent, match) {
+    const shared = match.interests.filter(x => userInterests.includes(x)).length;
+    return Math.min(99, 62 + Math.min(26, shared * 9) + (userIntent === match.intent ? 10 : 4));
+  }
+
+  function buildAIBrief(nameA, cA, nameB, cB, milan, sharedInterest, promptAnswer) {
+    const rA = RASHIS[cA.rashi], rB = RASHIS[cB.rashi];
+    const wins = [];
+    if (milan.kootas[4].score >= 4) wins.push(`strong mental wavelength (${rA.lord} & ${rB.lord} harmonize)`);
+    if (milan.kootas[5].score >= 5) wins.push(`easy temperament (${GANA_NAMES[cA.gana]}–${GANA_NAMES[cB.gana]})`);
+    if (milan.kootas[3].score >= 3) wins.push(`natural warmth (${YONI_NAMES[cA.yoni]} & ${YONI_NAMES[cB.yoni]} Yoni)`);
+    if (milan.kootas[7].score === 8) wins.push(`zero Nadi friction (8/8 vitality)`);
+    if (milan.manglikStatus === 'balanced') wins.push(`shared Mars drive cancelling Manglik friction`);
+    if (!wins.length) wins.push(`complementary ${rA.elem} & ${rB.elem} perspectives`);
+
+    let watchOut = 'No major classical friction flags—focus on communication habits and future location plans.';
+    if (milan.hasUncancelledNadi) watchOut = `Both hold ${NADI_NAMES[cA.nadi]} Nadi without automatic Parihar; families will likely ask a Jyotishi for a closer Navamsa check.`;
+    else if (milan.manglikStatus === 'warn') watchOut = 'One chart shows stronger Mars placement in a Manglik house—worth discussing openly before involving families.';
+    else if (milan.kootas[5].score <= 1) watchOut = `Contrasting Gana styles (${GANA_NAMES[cA.gana]} vs ${GANA_NAMES[cB.gana]}): agree on cool-down rules during disagreements.`;
+    else if (milan.nadiParihar || milan.bhakootParihar) watchOut = 'A classic dosha appears on paper, but Parihar rules soften it—share the transparent Family Sheet early.';
+
+    const icebreaker = sharedInterest
+      ? `You both value ${sharedInterest.toLowerCase()}. Ask ${nameB} about their favorite memory around it—or jump off: "${(promptAnswer || '').slice(0, 64)}…"`
+      : `Your ${rA.elem} & ${rB.elem} pairing invites banter—ask ${nameB} for the most underrated chiya spot in ${cB.city.name.split(',')[0]}.`;
+
+    return { whyClick: `Strong pull driven by ${wins.slice(0, 2).join(' and ')}.`, watchOut, icebreaker };
+  }
+
+  // =========================================================================
+  // 4. SAMPLE PROFILES (18 NEPALI & DIASPORA DEMO PROFILES)
+  // =========================================================================
+  const PROFILES = [
+    { id: 'p1', name: 'Aayusha Karki', gender: 'Woman', date: '1998-03-11', time: '10:15', cityId: 'pokhara', currentCity: 'Kathmandu', job: 'Product Designer', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Mountain treks','Coffee culture','Art & Music','Family-oriented'], promptQ: 'Green flag my parents notice', promptA: 'I remember when Dashain tika starts and bring sel roti on time.', palette: ['#c27b66','#4a3538'] },
+    { id: 'p2', name: 'Pratiksha Shrestha', gender: 'Woman', date: '1997-11-08', time: '07:20', cityId: 'lalitpur', currentCity: 'Lalitpur', job: 'Software Engineer', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Tech / Startup','Nepali foodie','Coffee culture','Reading'], promptQ: 'Ideal Saturday', promptA: 'Patan Durbar walk, buff momo debate, then building a side project.', palette: ['#5f8d8b','#273c3e'] },
+    { id: 'p3', name: 'Shreya Adhikari', gender: 'Woman', date: '1999-05-14', time: '22:10', cityId: 'kathmandu', currentCity: 'Sydney', job: 'Biomedical Researcher', conf: 'Exact Cheena / Hospital', intent: 'Serious & slow', interests: ['Travel','Mindfulness','Nepali foodie','Family-oriented'], promptQ: 'Two truths about me', promptA: 'I can cook dal bhat blindfolded and I never miss a sunset trek.', palette: ['#9a78a8','#33293e'] },
+    { id: 'p4', name: 'Niharika Thapa', gender: 'Woman', date: '1998-02-21', time: '10:15', cityId: 'pokhara', currentCity: 'Kathmandu', job: 'Architect', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Art & Music','Mountain treks','Coffee culture','Travel'], promptQ: 'Most controversial opinion', promptA: 'Sukuti is better in Pokhara than anywhere else—fight me over chiya.', palette: ['#c49257','#3f3021'] },
+    { id: 'p5', name: 'Riya Gurung', gender: 'Woman', date: '1998-01-23', time: '10:15', cityId: 'pokhara', currentCity: 'London', job: 'Chartered Accountant', conf: 'Exact Cheena / Hospital', intent: 'Family-ready dating', interests: ['Fitness','Family-oriented','Travel','Reading'], promptQ: 'Skip the small talk', promptA: 'What city would you actually move back to in five years?', palette: ['#5c82a8','#223142'] },
+    { id: 'p6', name: 'Samiksha Poudel', gender: 'Woman', date: '2000-01-19', time: '04:55', cityId: 'butwal', currentCity: 'Kathmandu', job: 'Data Scientist', conf: 'Exact Cheena / Hospital', intent: 'Serious & slow', interests: ['Tech / Startup','Reading','Mindfulness','Coffee culture'], promptQ: 'A life goal', promptA: 'Buy land near Kaski for my parents and run a tiny specialty coffee farm.', palette: ['#6f9670','#243626'] },
+    { id: 'p7', name: 'Kriti Maharjan', gender: 'Woman', date: '1997-04-11', time: '16:25', cityId: 'bhaktapur', currentCity: 'Toronto', job: 'UX Researcher', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Art & Music','Nepali foodie','Family-oriented','Travel'], promptQ: 'Way to my heart', promptA: 'Bring me juju dhau when I am stressed and laugh at my terrible Nepali puns.', palette: ['#b86f82','#3a222b'] },
+    { id: 'p8', name: 'Anushka Basnet', gender: 'Woman', date: '1999-10-05', time: '09:15', cityId: 'biratnagar', currentCity: 'Kathmandu', job: 'Medical Doctor', conf: 'Exact Cheena / Hospital', intent: 'Family-ready dating', interests: ['Fitness','Mindfulness','Family-oriented','Nepali foodie'], promptQ: 'After a 12-hour shift', promptA: 'Quiet rooftop playlist, hot thukpa, and zero drama.', palette: ['#7d8a9f','#272f3b'] },
+    { id: 'p9', name: 'Diya Rai', gender: 'Woman', date: '1998-12-27', time: '20:30', cityId: 'dharan', currentCity: 'Tokyo', job: 'AI Engineer', conf: 'Approximate (±30 min)', intent: 'Serious & slow', interests: ['Tech / Startup','Mountain treks','Art & Music','Travel'], promptQ: 'I weirdly love', promptA: 'Late-night ramen shops that remind me of Dharan street stalls.', palette: ['#aa7e67','#352520'] },
+    { id: 'p10', name: 'Sujata Bhattarai', gender: 'Woman', date: '1995-06-17', time: '13:10', cityId: 'kathmandu', currentCity: 'New York', job: 'Finance Lead', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Reading','Coffee culture','Fitness','Family-oriented'], promptQ: 'My non-negotiable', promptA: 'Kindness to waiters, curiosity, and calling your mom back.', palette: ['#67948e','#1f3634'] },
+    { id: 'p11', name: 'Bibek Paudel', gender: 'Man', date: '1996-02-24', time: '08:30', cityId: 'pokhara', currentCity: 'Kathmandu', job: 'Startup Founder', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Tech / Startup','Mountain treks','Coffee culture','Family-oriented'], promptQ: 'Green flag friends mention', promptA: 'I plan the trek logistics, carry extra wool socks, and actually listen.', palette: ['#577e9e','#1e2c3a'] },
+    { id: 'p12', name: 'Saurav Joshi', gender: 'Man', date: '1997-07-19', time: '21:10', cityId: 'kathmandu', currentCity: 'Dallas', job: 'Cloud Architect', conf: 'Exact Cheena / Hospital', intent: 'Family-ready dating', interests: ['Tech / Startup','Nepali foodie','Fitness','Travel'], promptQ: 'Hidden talent', promptA: 'Making crispy sel roti from scratch in a Texas apartment.', palette: ['#7f8f63','#272f1e'] },
+    { id: 'p13', name: 'Rohan Shakya', gender: 'Man', date: '1998-04-06', time: '05:40', cityId: 'lalitpur', currentCity: 'Lalitpur', job: 'Civil Engineer', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Art & Music','Family-oriented','Nepali foodie','Mountain treks'], promptQ: 'Sunday ritual', promptA: 'Acoustic guitar, morning chiya on the kausi, and visiting grandparents.', palette: ['#a87d56','#362719'] },
+    { id: 'p14', name: 'Niraj Regmi', gender: 'Man', date: '1995-11-30', time: '15:50', cityId: 'bharatpur', currentCity: 'Sydney', job: 'Dentist', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Fitness','Travel','Coffee culture','Family-oriented'], promptQ: 'Ask me about', promptA: 'My quest to find the best flat white vs. dudh chiya ratio on earth.', palette: ['#588782','#1d302f'] },
+    { id: 'p15', name: 'Aashish Dahal', gender: 'Man', date: '1999-01-09', time: '12:05', cityId: 'biratnagar', currentCity: 'Kathmandu', job: 'ML Engineer', conf: 'Approximate (±30 min)', intent: 'Serious & slow', interests: ['Tech / Startup','Reading','Mindfulness','Coffee culture'], promptQ: 'Honest pitch', promptA: 'I checked the app privacy model first—now let us talk about books.', palette: ['#7c78a3','#262438'] },
+    { id: 'p16', name: 'Kushal Bhandari', gender: 'Man', date: '1996-08-21', time: '19:20', cityId: 'nepalgunj', currentCity: 'London', job: 'Product Manager', conf: 'Exact Cheena / Hospital', intent: 'Family-ready dating', interests: ['Travel','Nepali foodie','Art & Music','Family-oriented'], promptQ: 'First date idea', promptA: 'Street food crawl followed by an overly honest chat about life goals.', palette: ['#b27469','#3a2320'] },
+    { id: 'p17', name: 'Sandesh Tamang', gender: 'Man', date: '1997-03-04', time: '03:15', cityId: 'dharan', currentCity: 'Kathmandu', job: 'Film Colorist', conf: 'Exact Cheena / Hospital', intent: 'Serious & slow', interests: ['Art & Music','Mountain treks','Travel','Mindfulness'], promptQ: 'My happy place', promptA: 'Mustang wind, black tea, and shooting 35mm film before sunrise.', palette: ['#6e869c','#202b36'] },
+    { id: 'p18', name: 'Dipesh Tiwari', gender: 'Man', date: '1998-06-28', time: '10:00', cityId: 'birgunj', currentCity: 'Toronto', job: 'Quantitative Analyst', conf: 'Exact Cheena / Hospital', intent: 'Marriage in 1–2 yrs', interests: ['Reading','Fitness','Family-oriented','Tech / Startup'], promptQ: 'Why I joined Lagan', promptA: 'Zero patience for falling in love only to hear 14/36 six months later.', palette: ['#8a7c66','#2c271f'] }
+  ];
+
+  // =========================================================================
+  // 5. STATE
+  // =========================================================================
+  let state = {
+    activeTab: 'matches',
+    user: {
+      name: 'Aarav Sharma', gender: 'Man', date: '1997-08-14', time: '06:45',
+      cityId: 'kathmandu', conf: 'Exact Cheena / Hospital', ayanamsa: 'lahiri',
+      intent: 'Marriage in 1–2 yrs',
+      interests: ['Tech / Startup', 'Mountain treks', 'Coffee culture', 'Family-oriented']
+    },
+    filters: { gender: 'Woman', minGuna: 18, sort: 'overall', includeParihar: true, manglikSafeOnly: false },
+    connectedIds: [],
+    passedIds: [],
+    currentFamilyText: ''
+  };
+  let cachedUserChart = null;
+  let cachedEvaluated = [];
+
+  // =========================================================================
+  // 6. SVG HELPERS
+  // =========================================================================
+  function renderNorthIndianSVG(chart, size = 250) {
+    // Carefully inset coordinates so labels stay cleanly inside each diamond/triangle house
+    const centers = {
+      1:[130,68], 2:[68,26], 3:[26,68], 4:[68,130], 5:[26,192], 6:[68,234],
+      7:[130,192], 8:[192,234], 9:[234,192], 10:[192,130], 11:[234,68], 12:[192,26]
+    };
+    const rashiPos = {
+      1:[130,111], 2:[68,54], 3:[52,68], 4:[110,130], 5:[52,192], 6:[68,206],
+      7:[130,149], 8:[192,206], 9:[208,192], 10:[150,130], 11:[208,68], 12:[192,54]
+    };
+    const byH = {}; for (let h = 1; h <= 12; h++) byH[h] = [];
+    byH[1].push('La');
+    chart.planets.forEach(p => byH[p.house].push(p.key));
+
+    let txt = '';
+    for (let h = 1; h <= 12; h++) {
+      const rNum = ((chart.lagnaSign + h - 1) % 12) + 1;
+      const [rx, ry] = rashiPos[h];
+      txt += `<text x="${rx}" y="${ry}" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="var(--text-muted)" font-weight="600">${rNum}</text>`;
+      const [cx, cy] = centers[h];
+      const list = byH[h];
+      if (list.length) {
+        const dense = list.length >= 3;
+        const fs = dense ? 10 : 11.5;
+        const step = dense ? 11.5 : 13;
+        const lines = [];
+        for (let i = 0; i < list.length; i += 2) lines.push(list.slice(i, i + 2).join(' '));
+        const startY = cy - ((lines.length - 1) * step) / 2;
+        lines.forEach((line, idx) => {
+          txt += `<text x="${cx}" y="${(startY + idx * step).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="${h===1&&idx===0?'var(--primary)':'var(--text)'}">${line}</text>`;
+        });
+      }
+    }
+    return `<svg viewBox="0 0 260 260" style="width:100%;max-width:${size}px;height:auto;display:block;margin:auto;" role="img" aria-label="North Indian Kundali Chart">
+      <rect x="4" y="4" width="252" height="252" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.8"/>
+      <line x1="4" y1="4" x2="256" y2="256" stroke="var(--border)" stroke-width="1.2"/>
+      <line x1="256" y1="4" x2="4" y2="256" stroke="var(--border)" stroke-width="1.2"/>
+      <polygon points="130,4 256,130 130,256 4,130" fill="none" stroke="var(--primary)" stroke-width="1.4"/>
+      ${txt}
+    </svg>`;
+  }
+
+  function renderAvatarSVG(p) {
+    const ini = p.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+    const [c1, c2] = p.palette;
+    return `<svg viewBox="0 0 64 64" width="48" height="48" style="border-radius:14px;flex-shrink:0;border:1px solid var(--border);" aria-hidden="true">
+      <defs><linearGradient id="av_${p.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="64" height="64" fill="url(#av_${p.id})"/>
+      <circle cx="52" cy="14" r="14" fill="rgba(255,255,255,0.14)"/>
+      <path d="M10 58 Q32 34 54 58" fill="rgba(255,255,255,0.14)"/>
+      <text x="32" y="34" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="700" fill="#ffffff">${ini}</text>
+    </svg>`;
+  }
+
+  function renderGunaRing(score) {
+    const r = 19, circ = 2 * Math.PI * r, dash = circ * Math.max(0, Math.min(1, score / 36));
+    const col = score >= 24 ? 'var(--success)' : (score >= 18 ? 'var(--warning)' : 'var(--error)');
+    return `<div class="ring-wrap">
+      <svg viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--border)" stroke-width="4.5"/>
+        <circle cx="24" cy="24" r="${r}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"/>
+      </svg>
+      <span class="ring-num">${Math.round(score)}</span>
+    </div>`;
+  }
+
+  // =========================================================================
+  // 7. COMPUTE & RENDER
+  // =========================================================================
+  function recalculateAll() {
+    cachedUserChart = computeChart(state.user.date, state.user.time, state.user.cityId, state.user.ayanamsa);
+    const alt = state.user.ayanamsa === 'lahiri' ? 'surya' : 'lahiri';
+    const userAlt = computeChart(state.user.date, state.user.time, state.user.cityId, alt);
+    cachedEvaluated = PROFILES.map(p => {
+      const chart = computeChart(p.date, p.time, p.cityId, state.user.ayanamsa);
+      const chartAlt = computeChart(p.date, p.time, p.cityId, alt);
+      const milan = computeMilan(cachedUserChart, chart);
+      const milanAlt = computeMilan(userAlt, chartAlt);
+      const vibe = computeVibeFit(state.user.interests, state.user.intent, p);
+      const sharedInterests = p.interests.filter(x => state.user.interests.includes(x));
+      const overall = +(milan.effectiveScore / 36 * 60 + vibe / 100 * 40).toFixed(1);
+      const ayanAgree = Math.abs(milan.total - milanAlt.total) <= 2.5 && milan.hasUncancelledNadi === milanAlt.hasUncancelledNadi;
+      return { profile: p, chart, milan, milanAlt, ayanAgree, vibe, sharedInterests, overall };
+    });
+
+    document.getElementById('header-user-name').textContent = state.user.name;
+    document.getElementById('header-user-chart').textContent = `${RASHIS[cachedUserChart.rashi].sa} • ${NAKSHATRAS[cachedUserChart.nakIdx]} • ${cachedUserChart.age}`;
+    document.getElementById('ayanamsa-pill').textContent = state.user.ayanamsa === 'lahiri' ? 'Lahiri / Drik Ganita' : 'Surya Siddhanta (Trad.)';
+    document.getElementById('matches-summary-line').textContent =
+      `Matched for ${RASHIS[cachedUserChart.rashi].sa} (${RASHIS[cachedUserChart.rashi].en}) Moon • ${NAKSHATRAS[cachedUserChart.nakIdx]} P${cachedUserChart.pada} • Lagna ${RASHIS[cachedUserChart.lagnaSign].sa} • Manglik: ${cachedUserChart.manglikLevel}`;
+  }
+
+  function renderMatches() {
+    const f = state.filters;
+    const pool = cachedEvaluated.filter(e => !state.passedIds.includes(e.profile.id) && (f.gender === 'all' || e.profile.gender === f.gender));
+    document.getElementById('kpi-pool-count').textContent = pool.length;
+    document.getElementById('kpi-high-count').textContent = pool.filter(e => e.milan.total >= 24).length;
+    document.getElementById('kpi-parihar-count').textContent = pool.filter(e => e.milan.pariharCount > 0).length;
+    const best = pool.reduce((mx, e) => Math.max(mx, e.milan.total), 0);
+    document.getElementById('kpi-best-guna').textContent = pool.length ? `${best}/36` : '—';
+
+    const visible = pool.filter(e => {
+      const sOk = e.milan.total >= f.minGuna || (f.includeParihar && e.milan.pariharCount > 0 && e.milan.effectiveScore >= f.minGuna);
+      const mOk = !f.manglikSafeOnly || e.milan.manglikStatus !== 'warn';
+      return sOk && mOk;
+    }).sort((a, b) => {
+      if (f.sort === 'guna') return b.milan.total - a.milan.total;
+      if (f.sort === 'vibe') return b.vibe - a.vibe;
+      if (f.sort === 'age') return a.chart.age - b.chart.age;
+      return b.overall - a.overall;
+    });
+
+    ['nav-matches-count','mnav-matches-count'].forEach(id => document.getElementById(id).textContent = visible.length);
+    ['nav-connected-count','mnav-connected-count'].forEach(id => document.getElementById(id).textContent = state.connectedIds.length);
+    document.getElementById('toggle-parihar').classList.toggle('on', f.includeParihar);
+    document.getElementById('toggle-manglik').classList.toggle('on', f.manglikSafeOnly);
+
+    const grid = document.getElementById('matches-grid'), empty = document.getElementById('matches-empty');
+    if (!visible.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+
+    grid.innerHTML = visible.map(item => {
+      const { profile: p, chart: c, milan: m, vibe, ayanAgree } = item;
+      const isConn = state.connectedIds.includes(p.id);
+      let bCls = 'badge-success';
+      if (m.manglikStatus === 'warn' || m.hasUncancelledNadi || m.total < 18) bCls = 'badge-error';
+      else if (m.pariharCount > 0 || m.manglikStatus === 'parihar' || m.total < 24) bCls = 'badge-warning';
+      const tag = m.nadiParihar ? 'Nadi Parihar' : (m.bhakootParihar ? 'Bhakoot Parihar' : m.manglikLabel);
+
+      return `<article class="match-card">
+        <div class="stack" style="gap:12px;">
+          <div class="match-head">
+            ${renderAvatarSVG(p)}
+            <div style="min-width:0;">
+              <div class="match-name truncate">${p.name}, ${c.age}</div>
+              <div class="match-sub truncate">${p.job} • ${p.currentCity}</div>
+              <div style="margin-top:4px;"><span class="chip">${p.conf.startsWith('Exact') ? '✓ Exact Cheena' : 'Approx. Time'}</span></div>
+            </div>
+          </div>
+
+          <div class="score-box">
+            ${renderGunaRing(m.total)}
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span class="tnum" style="font-size:13px;font-weight:700;">${m.total}/36 Guna</span>
+                <span class="tnum" style="font-size:12px;font-weight:600;color:var(--primary);">${vibe}% Vibe</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${vibe}%"></div></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span class="badge ${bCls}">${tag}</span>
+                <span style="font-size:11px;color:${ayanAgree ? 'var(--text-muted)' : 'var(--warning)'};">${ayanAgree ? 'Sync ✓' : 'Borderline'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="prompt-q">${p.promptQ}</div>
+            <p class="prompt-a">“${p.promptA}”</p>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">${p.intent}</span>
+            ${item.sharedInterests.slice(0,2).map(s => `<span class="chip chip-accent">${s}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="match-foot">
+          <div class="match-meta">
+            <span>🔒 Birth time hidden</span>
+            <span>${RASHIS[c.rashi].sa} • ${NAKSHATRAS[c.nakIdx].split(' ')[0]}</span>
+          </div>
+          <div class="action-grid">
+            <button class="btn btn-sm btn-danger" onclick="passProfile('${p.id}')">Pass</button>
+            <button class="btn btn-sm" onclick="openMilanModal('${p.id}')">Report</button>
+            <button class="btn btn-sm ${isConn ? 'btn-success' : 'btn-primary'}" onclick="connectProfile('${p.id}')">${isConn ? 'Matched ✓' : 'Connect'}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function renderProfileTab() {
+    document.getElementById('u-name').value = state.user.name;
+    document.getElementById('u-gender').value = state.user.gender;
+    document.getElementById('u-date').value = state.user.date;
+    document.getElementById('u-time').value = state.user.time;
+    document.getElementById('u-city').value = state.user.cityId;
+    document.getElementById('u-conf').value = state.user.conf;
+    document.getElementById('u-intent').value = state.user.intent;
+    document.getElementById('u-bs-preview').textContent = approxBSLabel(state.user.date);
+    document.getElementById('btn-ayan-lahiri').classList.toggle('on', state.user.ayanamsa === 'lahiri');
+    document.getElementById('btn-ayan-surya').classList.toggle('on', state.user.ayanamsa === 'surya');
+    document.getElementById('u-interests-chips').innerHTML = INTEREST_OPTIONS.map(t =>
+      `<button type="button" class="chip-btn ${state.user.interests.includes(t) ? 'on' : ''}" onclick="toggleUserInterest('${t}')">${t}</button>`
+    ).join('');
+    renderMyChartPanel(cachedUserChart);
+  }
+
+  function renderMyChartPanel(c) {
+    document.getElementById('my-kundali-svg').innerHTML = renderNorthIndianSVG(c, 250);
+    document.getElementById('my-ayan-deg').textContent = `${c.ayanamsaSystem === 'lahiri' ? 'Lahiri' : 'Surya Siddh.'}: ${c.ayan.toFixed(2)}°`;
+    document.getElementById('my-chart-subtitle').textContent = `${c.city.name} (${c.city.lat.toFixed(2)}°N, ${c.city.lon.toFixed(2)}°E, UTC${c.city.tz>=0?'+':''}${c.city.tz})`;
+    const mb = document.getElementById('my-manglik-badge');
+    if (c.isManglik) {
+      const src = c.isManglikLagna ? `Lagna H${c.marsHouseFromLagna}` : `Moon H${c.marsHouseFromMoon}`;
+      mb.textContent = `Manglik (${c.manglikLevel}) • ${src}`;
+      mb.className = 'badge badge-warning';
+    } else {
+      mb.textContent = `Non-Manglik • Mars H${c.marsHouseFromLagna}`;
+      mb.className = 'badge badge-success';
+    }
+    const attrs = [
+      ['Rashi (Moon)', `${RASHIS[c.rashi].sa} (${RASHIS[c.rashi].np})`],
+      ['Nakshatra', `${NAKSHATRAS[c.nakIdx]} (P${c.pada})`],
+      ['Lagna (Asc.)', `${RASHIS[c.lagnaSign].sa} (${(c.lagnaLon%30).toFixed(1)}°)`],
+      ['Rashi Lord', RASHIS[c.rashi].lord],
+      ['Gana', GANA_NAMES[c.gana]],
+      ['Nadi', NADI_NAMES[c.nadi]],
+      ['Yoni', YONI_NAMES[c.yoni]],
+      ['Vashya', VASHYA_NAMES[c.vashya]]
+    ];
+    document.getElementById('my-attributes-grid').innerHTML = attrs.map(([k, v]) => `
+      <div class="soft-box" style="padding:9px 10px;">
+        <div style="font-size:11px;color:var(--text-muted);">${k}</div>
+        <div class="truncate" style="font-size:12.5px;font-weight:700;margin-top:2px;">${v}</div>
+      </div>`).join('');
+
+    document.getElementById('my-planets-tbody').innerHTML = `
+      <tr>
+        <td style="font-weight:700;color:var(--primary);">Lagna (Asc)</td>
+        <td>${RASHIS[c.lagnaSign].sa}</td>
+        <td class="mono" style="color:var(--text-muted);">${(c.lagnaLon%30).toFixed(2)}°</td>
+        <td style="color:var(--text-muted);">${NAKSHATRAS[Math.floor(c.lagnaLon/(360/27))]}</td>
+        <td class="text-right mono" style="font-weight:700;color:var(--primary);">1</td>
+      </tr>` + c.planets.map(p => `
+      <tr>
+        <td style="font-weight:600;">${p.name} (${p.key})</td>
+        <td>${RASHIS[p.rashi].sa}</td>
+        <td class="mono" style="color:var(--text-muted);">${p.degInSign.toFixed(2)}°</td>
+        <td style="color:var(--text-muted);">${NAKSHATRAS[p.nakIdx]} (${p.pada})</td>
+        <td class="text-right mono">${p.house}</td>
+      </tr>`).join('');
+  }
+
+  function buildMilanMarkup(nameA, cA, nameB, cB, milan, milanAlt, brief, opts = {}) {
+    const tone = milan.verdictTone === 'success' ? 'badge-success' : (milan.verdictTone === 'error' ? 'badge-error' : 'badge-warning');
+    const altSys = cA.ayanamsaSystem === 'lahiri' ? 'Surya Siddhanta' : 'Lahiri / Drik';
+    const agree = Math.abs(milan.total - milanAlt.total) <= 2.5;
+
+    return `<div class="stack">
+      <div class="soft-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          ${renderGunaRing(milan.total)}
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <strong class="tnum" style="font-size:17px;">${milan.total} / 36 Guna</strong>
+              <span class="badge ${tone}">${milan.verdict}</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">${nameA} (${RASHIS[cA.rashi].sa} • ${NAKSHATRAS[cA.nakIdx]}) &amp; ${nameB} (${RASHIS[cB.rashi].sa} • ${NAKSHATRAS[cB.nakIdx]})</p>
+          </div>
+        </div>
+        ${opts.vibe != null ? `<div style="text-align:right;"><div style="font-size:11.5px;color:var(--text-muted);">Values Fit</div><div class="tnum" style="font-size:18px;font-weight:700;color:var(--primary);">${opts.vibe}%</div></div>` : ''}
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;border-radius:11px;font-size:12px;background:${agree?'var(--success-tint)':'var(--warning-tint)'};border:1px solid ${agree?'var(--success-border)':'var(--warning-border)'};">
+        <span><strong>Panchang cross-check:</strong> ${cA.ayanamsaSystem==='lahiri'?'Lahiri':'Surya Siddh.'} <strong>${milan.total}/36</strong> vs ${altSys} <strong>${milanAlt.total}/36</strong>. ${agree?'Both traditions agree.':'Borderline shift—verify with a Jyotishi.'}</span>
+        <span class="badge">${milan.manglikLabel}</span>
+      </div>
+
+      <div class="three-col">
+        <div class="soft-box"><div style="font-size:12px;font-weight:700;color:var(--success);margin-bottom:4px;">Why You Two Click</div><p style="font-size:12.5px;">${brief.whyClick}</p></div>
+        <div class="soft-box"><div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:4px;">Watch-Out</div><p style="font-size:12.5px;">${brief.watchOut}</p></div>
+        <div class="soft-box"><div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">AI Icebreaker</div><p style="font-size:12.5px;">${brief.icebreaker}</p></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Koota</th><th>${nameA}</th><th>${nameB}</th><th>Score</th><th>Meaning / Parihar</th></tr></thead>
+          <tbody>
+            ${milan.kootas.map(k => {
+              const r = k.score / k.max;
+              const col = k.parihar ? 'var(--warning)' : (r >= 0.7 ? 'var(--success)' : (r >= 0.35 ? 'var(--warning)' : 'var(--error)'));
+              return `<tr>
+                <td style="font-weight:600;white-space:nowrap;">${k.name}</td>
+                <td style="color:var(--text-muted);white-space:nowrap;">${k.a}</td>
+                <td style="color:var(--text-muted);white-space:nowrap;">${k.b}</td>
+                <td style="white-space:nowrap;"><div style="display:flex;align-items:center;gap:8px;"><span class="mono" style="font-weight:600;width:36px;">${k.score}/${k.max}</span><div class="progress-track" style="width:56px;"><div class="progress-fill" style="width:${r*100}%;background:${col};"></div></div></div></td>
+                <td style="color:${k.parihar?'var(--warning)':'var(--text-muted)'};font-weight:${k.parihar?'600':'400'};">${k.note}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col two-col-even">
+        <div class="soft-box" style="text-align:center;"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">${nameA} • Lagna ${RASHIS[cA.lagnaSign].sa}</div>${renderNorthIndianSVG(cA, 200)}</div>
+        <div class="soft-box" style="text-align:center;"><div style="font-size:12px;font-weight:700;margin-bottom:8px;">${nameB} • Lagna ${RASHIS[cB.lagnaSign].sa}</div>${renderNorthIndianSVG(cB, 200)}</div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid var(--border-soft);">
+        ${opts.onFamilyClick ? `<button class="btn" onclick="${opts.onFamilyClick}">Family-Ready Sheet (PDF)</button>` : ''}
+        <button class="btn" onclick="openWaitlistModal()">Request Jyotishi Review</button>
+        ${opts.profileId ? `<button class="btn btn-primary" onclick="connectProfile('${opts.profileId}');closeMilanModal();">${state.connectedIds.includes(opts.profileId)?'Connected ✓':'Connect'}</button>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function renderConnectedTab() {
+    const items = cachedEvaluated.filter(e => state.connectedIds.includes(e.profile.id));
+    ['nav-connected-count','mnav-connected-count'].forEach(id => document.getElementById(id).textContent = items.length);
+    const list = document.getElementById('connected-list'), empty = document.getElementById('connected-empty');
+    if (!items.length) { list.innerHTML = ''; empty.classList.remove('hidden'); }
+    else {
+      empty.classList.add('hidden');
+      list.innerHTML = items.map(item => {
+        const { profile: p, chart: c, milan: m, sharedInterests } = item;
+        const brief = buildAIBrief(state.user.name, cachedUserChart, p.name, c, m, sharedInterests[0], p.promptA);
+        return `<div class="soft-box stack" style="gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              ${renderAvatarSVG(p)}
+              <div style="min-width:0;">
+                <div class="truncate" style="font-size:14px;font-weight:700;">${p.name}, ${c.age}</div>
+                <div class="truncate" style="font-size:12px;color:var(--text-muted);">${p.currentCity} • ${m.total}/36 Guna • ${item.vibe}% Vibe</div>
+              </div>
+            </div>
+            <span class="badge badge-success">Mutual ✓</span>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border-soft);border-radius:10px;padding:9px 11px;font-size:12px;color:var(--text-muted);">
+            <strong style="color:var(--text);">AI Icebreaker:</strong> ${brief.icebreaker}
+          </div>
+          <div class="form-pair">
+            <button class="btn btn-sm" onclick="openMilanModal('${p.id}')">Milan Report</button>
+            <button class="btn btn-primary btn-sm" onclick="openFamilyModalForProfile('${p.id}')">Family Sheet PDF</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    const pSec = document.getElementById('passed-section');
+    const pItems = PROFILES.filter(p => state.passedIds.includes(p.id));
+    if (!pItems.length) pSec.classList.add('hidden');
+    else {
+      pSec.classList.remove('hidden');
+      document.getElementById('passed-list').innerHTML = pItems.map(p => `<button class="chip-btn" onclick="restorePassed('${p.id}')">${p.name} ↺</button>`).join('');
+    }
+  }
+
+  // =========================================================================
+  // 8. COMPARE TOOL & VIRAL SHARE LINKS
+  // =========================================================================
+  function runCompareTool() {
+    const aName = document.getElementById('c-a-name').value.trim() || 'Person A';
+    const aDate = document.getElementById('c-a-date').value || '1997-08-14';
+    const aTime = document.getElementById('c-a-time').value || '06:45';
+    const aCity = document.getElementById('c-a-city').value || 'kathmandu';
+    const bName = document.getElementById('c-b-name').value.trim() || 'Person B';
+    const bDate = document.getElementById('c-b-date').value || '1998-03-11';
+    const bTime = document.getElementById('c-b-time').value || '10:15';
+    const bCity = document.getElementById('c-b-city').value || 'pokhara';
+
+    const cA = computeChart(aDate, aTime, aCity, state.user.ayanamsa);
+    const cB = computeChart(bDate, bTime, bCity, state.user.ayanamsa);
+    const alt = state.user.ayanamsa === 'lahiri' ? 'surya' : 'lahiri';
+    const milan = computeMilan(cA, cB);
+    const milanAlt = computeMilan(computeChart(aDate, aTime, aCity, alt), computeChart(bDate, bTime, bCity, alt));
+    const brief = buildAIBrief(aName, cA, bName, cB, milan, null, '');
+    window._compareCache = { aName, cA, bName, cB, milan, milanAlt, aDate, aTime, aCity, bDate, bTime, bCity };
+
+    document.getElementById('compare-result-container').innerHTML = `<div class="card">${buildMilanMarkup(aName, cA, bName, cB, milan, milanAlt, brief, { onFamilyClick: 'openFamilyModalFromCompare()' })}</div>`;
+  }
+
+  function loadComparePreset(idx) {
+    const presets = [
+      { a: ['Aarav','1997-08-14','06:45','kathmandu'], b: ['Aayusha','1998-03-11','10:15','pokhara'] },
+      { a: ['Aarav','1997-08-14','06:45','kathmandu'], b: ['Riya','1998-01-23','10:15','pokhara'] },
+      { a: ['Aarav','1997-08-14','06:45','kathmandu'], b: ['Niharika','1998-02-21','10:15','pokhara'] }
+    ];
+    const p = presets[idx] || presets[0];
+    document.getElementById('c-a-name').value = p.a[0]; document.getElementById('c-a-date').value = p.a[1]; document.getElementById('c-a-time').value = p.a[2]; document.getElementById('c-a-city').value = p.a[3];
+    document.getElementById('c-b-name').value = p.b[0]; document.getElementById('c-b-date').value = p.b[1]; document.getElementById('c-b-time').value = p.b[2]; document.getElementById('c-b-city').value = p.b[3];
+    runCompareTool();
+  }
+
+  function buildCompareShareURL() {
+    const c = window._compareCache;
+    if (!c) return window.location.href.split('#')[0];
+    const params = new URLSearchParams({
+      an: c.aName, ad: c.aDate, at: c.aTime, ac: c.aCity,
+      bn: c.bName, bd: c.bDate, bt: c.bTime, bc: c.bCity,
+      ay: state.user.ayanamsa
+    });
+    return `${window.location.href.split('#')[0]}#milan?${params.toString()}`;
+  }
+
+  function copyCompareShareLink() {
+    const url = buildCompareShareURL();
+    copyText(url, 'Copied direct Kundali Milan link!');
+  }
+
+  function shareCompareWhatsApp() {
+    const c = window._compareCache;
+    if (!c) return;
+    const url = buildCompareShareURL();
+    const msg = `${c.aName} & ${c.bName} scored ${c.milan.total}/36 Guna (${c.milan.verdict}) on Lagan ✨\nCheck yours here: ${url}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  }
+
+  function shareApp() {
+    const url = window.location.href.split('#')[0];
+    const text = 'Check out Lagan (लगन) — Kundali-first dating where it only shows partners whose kundali matches yours. कुन्डलि जुराउने झन्झट नै परेन!';
+    if (navigator.share) {
+      navigator.share({ title: 'Lagan (लगन)', text, url }).catch(() => {});
+    } else {
+      copyText(`${text}\n${url}`, 'Link copied—paste into WhatsApp, Messenger, or Instagram!');
+    }
+  }
+
+  function loadMilanFromHash() {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#milan?')) return false;
+    const p = new URLSearchParams(hash.slice(7));
+    if (!p.get('ad') || !p.get('bd')) return false;
+    document.getElementById('c-a-name').value = p.get('an') || 'Person A';
+    document.getElementById('c-a-date').value = p.get('ad');
+    document.getElementById('c-a-time').value = p.get('at') || '12:00';
+    if (CITIES.some(c => c.id === p.get('ac'))) document.getElementById('c-a-city').value = p.get('ac');
+    document.getElementById('c-b-name').value = p.get('bn') || 'Person B';
+    document.getElementById('c-b-date').value = p.get('bd');
+    document.getElementById('c-b-time').value = p.get('bt') || '12:00';
+    if (CITIES.some(c => c.id === p.get('bc'))) document.getElementById('c-b-city').value = p.get('bc');
+    if (p.get('ay') === 'surya' || p.get('ay') === 'lahiri') state.user.ayanamsa = p.get('ay');
+    switchTab('compare');
+    showToast('Loaded shared Kundali Milan result!');
+    return true;
+  }
+
+  // =========================================================================
+  // 9. MODALS
+  // =========================================================================
+  function openMilanModal(id) {
+    const item = cachedEvaluated.find(e => e.profile.id === id);
+    if (!item) return;
+    const brief = buildAIBrief(state.user.name, cachedUserChart, item.profile.name, item.chart, item.milan, item.sharedInterests[0], item.profile.promptA);
+    document.getElementById('modal-title').textContent = `Milan Report — ${state.user.name} & ${item.profile.name}`;
+    document.getElementById('milan-modal-body').innerHTML = buildMilanMarkup(
+      state.user.name, cachedUserChart, item.profile.name, item.chart, item.milan, item.milanAlt, brief,
+      { vibe: item.vibe, profileId: item.profile.id, onFamilyClick: `openFamilyModalForProfile('${item.profile.id}')` }
+    );
+    document.getElementById('milan-modal').classList.remove('hidden');
+  }
+  function closeMilanModal() { document.getElementById('milan-modal').classList.add('hidden'); }
+
+  function populateFamilyModal(nameA, cA, nameB, cB, milan) {
+    const sys = cA.ayanamsaSystem === 'lahiri' ? 'Lahiri / Drik Ganita' : 'Surya Siddhanta (Trad.)';
+    document.getElementById('fam-title').textContent = `${nameA} & ${nameB} — Kundali Milan Summary`;
+    document.getElementById('fam-meta').textContent = `Engine: Lagan MVP Ephemeris • Ayanamsa: ${sys} (${cA.ayan.toFixed(2)}°)`;
+    state.currentFamilyText = [
+      `LAGAN (लगन) — FAMILY-READY KUNDALI MILAN SUMMARY`,
+      `${nameA} & ${nameB} | Total: ${milan.total}/36 Guna | ${milan.verdict}`,
+      `Ayanamsa: ${sys} | Manglik: ${milan.manglikLabel}`,
+      ``,
+      `${nameA}: ${RASHIS[cA.rashi].sa} | ${NAKSHATRAS[cA.nakIdx]} (P${cA.pada}) | Lagna ${RASHIS[cA.lagnaSign].sa} | Gana ${GANA_NAMES[cA.gana]} | Nadi ${NADI_NAMES[cA.nadi]} | Manglik ${cA.manglikLevel}`,
+      `${nameB}: ${RASHIS[cB.rashi].sa} | ${NAKSHATRAS[cB.nakIdx]} (P${cB.pada}) | Lagna ${RASHIS[cB.lagnaSign].sa} | Gana ${GANA_NAMES[cB.gana]} | Nadi ${NADI_NAMES[cB.nadi]} | Manglik ${cB.manglikLevel}`,
+      ``,
+      ...milan.kootas.map(k => `- ${k.name}: ${k.score}/${k.max} (${k.a} vs ${k.b})${k.parihar ? ' [PARIHAR]' : ''}`),
+      ``,
+      `Note: Prototype ephemeris. Confirm with a family Jyotishi (Swiss Ephemeris / Nepali Patro) before final ceremony.`
+    ].join('\n');
+
+    document.getElementById('family-modal-body').innerHTML = `
+      <div class="two-col two-col-even" style="font-size:12.5px;">
+        <div class="soft-box"><strong>${nameA}</strong><div>Rashi: ${RASHIS[cA.rashi].sa} (${RASHIS[cA.rashi].np})</div><div>Nakshatra: ${NAKSHATRAS[cA.nakIdx]} (P${cA.pada})</div><div>Lagna: ${RASHIS[cA.lagnaSign].sa}</div><div>Gana / Nadi: ${GANA_NAMES[cA.gana]} / ${NADI_NAMES[cA.nadi]}</div><div>Manglik: ${cA.manglikLevel}</div></div>
+        <div class="soft-box"><strong>${nameB}</strong><div>Rashi: ${RASHIS[cB.rashi].sa} (${RASHIS[cB.rashi].np})</div><div>Nakshatra: ${NAKSHATRAS[cB.nakIdx]} (P${cB.pada})</div><div>Lagna: ${RASHIS[cB.lagnaSign].sa}</div><div>Gana / Nadi: ${GANA_NAMES[cB.gana]} / ${NADI_NAMES[cB.nadi]}</div><div>Manglik: ${cB.manglikLevel}</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:11px;background:var(--primary-tint);border:1px solid var(--primary-border);font-size:13px;">
+        <strong>Total Score: <span style="color:var(--primary);">${milan.total} / 36</span></strong>
+        <span>${milan.verdict} • ${milan.manglikLabel}</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Koota</th><th>Score</th><th>Notes / Parihar</th></tr></thead>
+          <tbody>${milan.kootas.map(k => `<tr><td style="font-weight:600;">${k.name}</td><td class="mono">${k.score} / ${k.max}</td><td style="color:var(--text-muted);">${k.a} vs ${k.b}${k.parihar?` — <strong>${k.note}</strong>`:''}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-muted);"><strong>Privacy Note:</strong> Raw birth timestamps &amp; locations stay hidden on public profiles. Production builds use Swiss Ephemeris (<code>pyswisseph</code>) + certified Nepali Patro BS dates.</p>`;
+    document.getElementById('family-modal').classList.remove('hidden');
+  }
+
+  function openFamilyModalForProfile(id) {
+    const it = cachedEvaluated.find(e => e.profile.id === id);
+    if (it) populateFamilyModal(state.user.name, cachedUserChart, it.profile.name, it.chart, it.milan);
+  }
+  function openFamilyModalFromCompare() {
+    const c = window._compareCache;
+    if (c) populateFamilyModal(c.aName, c.cA, c.bName, c.cB, c.milan);
+  }
+  function closeFamilyModal() { document.getElementById('family-modal').classList.add('hidden'); }
+  function copyFamilySummary() { copyText(state.currentFamilyText, 'Copied Family-Ready summary!'); }
+
+  function openWaitlistModal() {
+    document.getElementById('waitlist-form').classList.remove('hidden');
+    document.getElementById('waitlist-saved').classList.add('hidden');
+    document.getElementById('waitlist-modal').classList.remove('hidden');
+  }
+  function closeWaitlistModal() { document.getElementById('waitlist-modal').classList.add('hidden'); }
+
+  async function submitWaitlist(e) {
+    e.preventDefault();
+    const entry = {
+      name: document.getElementById('wl-name').value.trim(),
+      contact: document.getElementById('wl-contact').value.trim(),
+      city: document.getElementById('wl-city').value.trim(),
+      intent: document.getElementById('wl-intent').value,
+      ts: new Date().toISOString()
+    };
+    try {
+      const prev = JSON.parse(localStorage.getItem('lagan_waitlist') || '[]');
+      prev.push(entry);
+      localStorage.setItem('lagan_waitlist', JSON.stringify(prev));
+    } catch {}
+    if (WAITLIST_ENDPOINT) {
+      try {
+        await fetch(WAITLIST_ENDPOINT, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(entry)
+        });
+      } catch {}
+    }
+    document.getElementById('waitlist-form').classList.add('hidden');
+    document.getElementById('waitlist-saved').classList.remove('hidden');
+    showToast('Early access spot saved!');
+  }
+
+  // =========================================================================
+  // 10. UI CONTROLS, THEME & INIT
+  // =========================================================================
+  function switchTab(tab) {
+    state.activeTab = tab;
+    ['matches','profile','compare','connected'].forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    if (tab === 'profile') renderProfileTab();
+    if (tab === 'compare') runCompareTool();
+    if (tab === 'connected') renderConnectedTab();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function applyFilters() {
+    state.filters.gender = document.getElementById('filter-gender').value;
+    state.filters.minGuna = Number(document.getElementById('filter-min-guna').value);
+    state.filters.sort = document.getElementById('filter-sort').value;
+    renderMatches();
+  }
+  function toggleBoolFilter(k) { state.filters[k] = !state.filters[k]; renderMatches(); }
+  function syncFilterControls() {
+    document.getElementById('filter-gender').value = state.filters.gender;
+    document.getElementById('filter-min-guna').value = String(state.filters.minGuna);
+    document.getElementById('filter-sort').value = state.filters.sort;
+  }
+  function resetFilters() {
+    state.filters = { gender: state.user.gender === 'Man' ? 'Woman' : (state.user.gender === 'Woman' ? 'Man' : 'all'), minGuna: 18, sort: 'overall', includeParihar: true, manglikSafeOnly: false };
+    syncFilterControls(); renderMatches();
+  }
+  function relaxFilters() {
+    state.filters.minGuna = 18; state.filters.includeParihar = true; state.filters.manglikSafeOnly = false;
+    syncFilterControls(); renderMatches();
+  }
+  function toggleMobileFilters() { document.getElementById('matches-filters-bar').classList.toggle('mobile-hidden'); }
+  function setAyanamsa(sys) { state.user.ayanamsa = sys; recalculateAll(); renderMatches(); renderProfileTab(); showToast(`Switched to ${sys === 'lahiri' ? 'Lahiri / Drik Ganita' : 'Surya Siddhanta'}.`); }
+  function toggleUserInterest(tag) {
+    const i = state.user.interests.indexOf(tag);
+    if (i >= 0) state.user.interests.splice(i, 1);
+    else if (state.user.interests.length < 6) state.user.interests.push(tag);
+    else return showToast('Select up to 6 values.');
+    recalculateAll(); renderMatches(); renderProfileTab();
+  }
+  function updateLiveProfilePreview() {
+    const d = document.getElementById('u-date').value, t = document.getElementById('u-time').value, c = document.getElementById('u-city').value;
+    document.getElementById('u-bs-preview').textContent = approxBSLabel(d);
+    if (d && t && c) renderMyChartPanel(computeChart(d, t, c, state.user.ayanamsa));
+  }
+  function saveUserProfile(e) {
+    e.preventDefault();
+    state.user.name = document.getElementById('u-name').value.trim() || 'User';
+    state.user.gender = document.getElementById('u-gender').value;
+    state.user.date = document.getElementById('u-date').value;
+    state.user.time = document.getElementById('u-time').value;
+    state.user.cityId = document.getElementById('u-city').value;
+    state.user.conf = document.getElementById('u-conf').value;
+    state.user.intent = document.getElementById('u-intent').value;
+    if (state.user.gender === 'Man' && state.filters.gender === 'Man') state.filters.gender = 'Woman';
+    if (state.user.gender === 'Woman' && state.filters.gender === 'Woman') state.filters.gender = 'Man';
+    syncFilterControls(); recalculateAll(); renderMatches(); switchTab('matches');
+    showToast(`Kundali updated (${RASHIS[cachedUserChart.rashi].sa} • ${NAKSHATRAS[cachedUserChart.nakIdx]}).`);
+  }
+  function connectProfile(id) {
+    const p = PROFILES.find(x => x.id === id);
+    if (!p) return;
+    if (!state.connectedIds.includes(id)) { state.connectedIds.push(id); showToast(`Mutual match with ${p.name}! Family Sheet unlocked.`); }
+    else { state.connectedIds = state.connectedIds.filter(x => x !== id); showToast(`Removed ${p.name}.`); }
+    renderMatches(); if (state.activeTab === 'connected') renderConnectedTab();
+  }
+  function passProfile(id) {
+    if (!state.passedIds.includes(id)) state.passedIds.push(id);
+    state.connectedIds = state.connectedIds.filter(x => x !== id);
+    renderMatches(); showToast('Passed. Restore anytime in Connected.');
+  }
+  function restorePassed(id) { state.passedIds = state.passedIds.filter(x => x !== id); renderMatches(); renderConnectedTab(); }
+  function restoreAllPassed() { state.passedIds = []; renderMatches(); renderConnectedTab(); }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('theme-icon-moon').classList.toggle('hidden', next === 'dark');
+    document.getElementById('theme-icon-sun').classList.toggle('hidden', next === 'light');
+    try { localStorage.setItem('lagan_theme', next); } catch {}
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else fallbackCopy(text, successMsg);
+  }
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(successMsg); } catch { showToast('Copy unavailable—select text manually.'); }
+    document.body.removeChild(ta);
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeMilanModal(); closeFamilyModal(); closeWaitlistModal(); }
+  });
+  ['milan-modal','family-modal','waitlist-modal'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      if (e.target.id === id) document.getElementById(id).classList.add('hidden');
+    });
+  });
+
+  function init() {
+    try {
+      const savedTheme = localStorage.getItem('lagan_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('theme-icon-moon').classList.add('hidden');
+        document.getElementById('theme-icon-sun').classList.remove('hidden');
+      }
+    } catch {}
+    const opts = CITIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    ['u-city','c-a-city','c-b-city'].forEach(id => document.getElementById(id).innerHTML = opts);
+    document.getElementById('c-a-city').value = 'kathmandu';
+    document.getElementById('c-b-city').value = 'pokhara';
+    syncFilterControls();
+    recalculateAll();
+    renderMatches();
+    if (!loadMilanFromHash()) switchTab('matches');
+  }
+  window.addEventListener('hashchange', loadMilanFromHash);
+  init();
+  </script>
+</body>
+</html>
